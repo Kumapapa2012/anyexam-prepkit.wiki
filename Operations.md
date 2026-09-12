@@ -134,6 +134,25 @@ Service Worker は `activate` で `CACHE` 以外のキャッシュをすべて�
 大きく作り直す場合は、利用者に `POST /api/reset` を促すか、
 運用側で `records` を消すことを検討する。
 
+## 使い方ガイドのリンク
+
+ログイン画面とホームに出る「📖 使い方ガイド」のリンク先は
+`core/app/js/config.js` で変える。
+
+```js
+window.APP_CONFIG = {
+  userGuide: {
+    url: 'https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html',
+    label: '📖 使い方ガイド',
+  },
+  // ...
+};
+```
+
+- `url` を `''` にするとリンク自体を出さない
+- 自前のガイドを用意したなら、その URL に差し替える
+- 編集後は `sw.js` の `CACHE` 版数を上げる
+
 ## 応援メッセージの編集
 
 デイリーストリークのマイルストーンと文言は `core/app/js/config.js` に集約されている。

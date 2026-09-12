@@ -9,7 +9,7 @@
 
 | ファイル | グローバル | 役割 |
 |---|---|---|
-| `js/config.js` | `window.APP_CONFIG` | UI 文言の設定（現在はストリークのマイルストーンのみ） |
+| `js/config.js` | `window.APP_CONFIG` | UI 文言・リンクの設定（使い方ガイドの URL、ストリークのマイルストーン） |
 | `js/cartridge.js` | `window.Cartridge` | カートリッジの取得とブランディング反映。**コアが試験固有の値に触れる唯一の場所** |
 | `js/media.js` | `window.Media` | 画像・音声・動画の描画、停止、先読み |
 | `js/mascot.js` | `window.Mascot` | マスコット「アジー」の SVG 描画 |
