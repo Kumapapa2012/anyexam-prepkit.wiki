@@ -1,5 +1,8 @@
 ### [ホーム](Home)
 
+🎓 [ユーザーガイド](https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html)
+（学習者向け・別サイト）
+
 **はじめに**
 - [Getting Started](Getting-Started)
 - [アーキテクチャ](Architecture)
