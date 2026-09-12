@@ -12,6 +12,10 @@
 単一選択／複数選択、画像・音声・動画つきの問題、3種類の出題アルゴリズム、本番モード（時間制限つき）、
 誤答の復習ループ、ユーザー別の成績記録、デイリーストリーク、オフライン学習、デモモードを備える。
 
+> 🚀 **まず動くものを見たいなら → [サンプル試験のデモ](https://sample-exam-fi6t4ooshq-an.a.run.app/)**
+> 登録不要、「デモ開始」ボタン1つで 60 問の練習を始められる。`DEMO_MODE=1` の Cloud Run で動いていて、
+> 成績は残らない（→ [運用](Operations)）。
+
 > 🎓 **この Wiki は、カートリッジを作る人・アプリを運用する人向けです。**
 > アプリを使って勉強する人への案内は
 > **[ユーザーガイド](https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html)** にあります。
@@ -23,6 +27,7 @@
 
 | やりたいこと | 読むページ |
 |---|---|
+| ブラウザで動くものを見たい | [サンプル試験のデモ](https://sample-exam-fi6t4ooshq-an.a.run.app/)（別サイト） |
 | とりあえず動かしてみたい | [Getting Started](Getting-Started) |
 | 自分の試験のカートリッジを作りたい | [カートリッジ作成チュートリアル](Cartridge-Tutorial) → [問題ファイルの形式](Question-Format) |
 | `cartridge.json` の項目を調べたい | [cartridge.json リファレンス](Cartridge-Reference) |
