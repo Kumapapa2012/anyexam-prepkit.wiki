@@ -5,6 +5,76 @@
 
 前提として [Getting Started](Getting-Started) を済ませ、サンプル試験が動く状態にしておく。
 
+## 準備するもの
+
+作業を始める前に、次の2つを手元に揃えておく。カートリッジの2つの成果物に
+そのまま対応する。
+
+| 用意するもの | 中身 | 変換先 |
+|---|---|---|
+| **試験の要綱** | 出題範囲（セクション）とその比重、本番の問題数、制限時間、合格ライン | `cartridge.json` |
+| **問題データ** | 問題文・選択肢・正解・解説を集めた構造化データ（JSON / XML / CSV など） | `data/*.json` |
+
+試験の要綱は、たいてい主催団体の公式シラバスや試験要項に載っている。
+比重が「%」や「出題数」で書かれている場合は、合計 1.0 になる小数へ直して
+`sections[].ratio` に入れる。
+
+問題データは既存の問題集・過去問・自作のいずれでもよいが、
+**問題文・選択肢・正解・解説が機械的に取り出せる形**になっていることが重要。
+PDF や紙しかない場合は、まずそこからテキストを起こす作業が先に要る。
+
+画像・音声・動画を使う問題があるなら、素材ファイルも用意する
+（→ Step 4）。著作権のあるものを持ち込まないよう注意する。
+
+### コーディングエージェントの活用を勧める
+
+カートリッジ作成の実作業は、**手元の構造化データをこのフレームワークのスキーマへ
+機械的に変換する**ことがほとんどで、Claude Code や Codex などの
+コーディングエージェントが得意とする作業。手で1問ずつ書き写すのは現実的ではない。
+
+エージェントに作業させるときは、次を渡すと精度が上がる。
+
+- このページと [問題ファイルの形式](Question-Format)、
+  [cartridge.json リファレンス](Cartridge-Reference) の内容
+- 雛形としての `cartridges/sample-exam/`（実際に動いている実例）
+- 変換元の問題データと、試験の要綱
+
+> ⚠ **生成されたデータは必ず検証すること。**
+> 正解キーの取り違え、問題 ID の重複、`sections` に無いセクションコードといった誤りは、
+> ビルドも起動も通ってしまい、**「正解が間違っている問題」として静かに残る**。
+> Step 5 のビルドログと、下のチェックで必ず確かめる。
+
+```bash
+# 問題ID の重複と総数を確認（重複があれば行が出る）
+python -c "
+import json,glob,collections
+ids=[q['id'] for f in glob.glob('cartridges/my-exam/data/q-*.json')
+     for q in json.load(open(f,encoding='utf-8'))['questions']]
+print('総問題数:', len(ids))
+for i,n in collections.Counter(ids).items():
+    if n>1: print('ID重複:', i, n, '件')
+"
+```
+
+```bash
+# 正解キーが選択肢に存在するか、セクションコードが有効かを確認
+python -c "
+import json,glob
+sections=set(json.load(open('cartridges/my-exam/cartridge.json',encoding='utf-8'))['sections'])
+for f in glob.glob('cartridges/my-exam/data/q-*.json'):
+    for q in json.load(open(f,encoding='utf-8'))['questions']:
+        keys={c['key'] for c in q['choices']}
+        bad=[k for k in q['correct'] if k not in keys]
+        if bad: print(q['id'],'正解キーが選択肢にない:',bad)
+        if not q['correct']: print(q['id'],'正解が空')
+        if 'section' in q and q['section'] not in sections:
+            print(q['id'],'未定義のセクション:',q['section'])
+"
+```
+
+そのうえで、実際にアプリを起動して**何問かは人の目で解いて確かめる**。
+特に複数選択問題は、正解の個数が問題文の指示と合っているかを見る。
+
 ## カートリッジの中身
 
 ```
