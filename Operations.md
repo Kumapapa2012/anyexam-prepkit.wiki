@@ -110,7 +110,7 @@ docker cp <container>:/srv/data/backup.db ./records-backup.db
 `core/app/` の HTML/CSS/JS を変更したら、**`core/app/sw.js` の `CACHE` 版数を必ず上げる。**
 
 ```js
-const CACHE = 'quiz-v16';   // → 'quiz-v17'
+const CACHE = 'quiz-v17';   // → 'quiz-v18'
 ```
 
 Service Worker は `activate` で `CACHE` 以外のキャッシュをすべて削除するので、

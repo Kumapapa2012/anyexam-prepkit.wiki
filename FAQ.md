@@ -123,7 +123,7 @@ python core/server/app.py
 Service Worker のキャッシュが残っている。`core/app/sw.js` の版数を上げる。
 
 ```js
-const CACHE = 'quiz-v16';   // → 'quiz-v17'
+const CACHE = 'quiz-v17';   // → 'quiz-v18'
 ```
 
 開発中に手早く確認したいだけなら、開発者ツールの Application → Service Workers で

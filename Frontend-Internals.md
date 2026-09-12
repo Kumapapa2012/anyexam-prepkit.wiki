@@ -232,7 +232,7 @@ Web Audio の `OscillatorNode` で効果音を合成する。**音源ファイ�
 ## Service Worker（`sw.js`）
 
 ```js
-const CACHE = 'quiz-v16';
+const CACHE = 'quiz-v17';
 ```
 
 - **install**：`ASSETS` 配列（HTML/CSS/JS/アイコン/カートリッジの JSON/マニフェスト）をプリキャッシュ
