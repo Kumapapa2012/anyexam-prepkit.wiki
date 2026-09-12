@@ -124,8 +124,8 @@
 > ⚠ **`labels` / `answerOverrides` / `explanationOverrides` の値は「ファイルパス」**です。
 > マップそのものではありません（`build_cartridge.py` はこの値を
 > `load_json(root / build["labels"])` のようにパスとして開きます）。
-> リポジトリの README では「`{問題ID: セクションコード}`」と書かれていますが、
-> 正しくは**その形のマップを収めた JSON ファイルのパス**です。
+> マップを直接書くと `TypeError: unsupported operand type(s) for /` になります。
+> 正しくは**その形のマップを収めた JSON ファイルのパス**（カートリッジからの相対パス）です。
 
 ### `sources`
 
