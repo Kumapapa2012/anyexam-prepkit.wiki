@@ -95,23 +95,59 @@ CMD exec gunicorn -b 0.0.0.0:${PORT:-8000} -w 2 --timeout 60 --preload app:app
 
 ## Cloud Run（公開デモ向け）
 
-`deploy/cloudrun/compose.yaml` を使う。`SECRET_KEY` は鍵なのでファイルに書かず、
-デプロイ時に環境変数で渡す。
+`DEMO_MODE=1` で動かす公開デモ向けの構成。`SECRET_KEY` は鍵なのでファイルに書かず、
+デプロイ時に渡す。
+
+### 初回デプロイ
+
+`Dockerfile` の `ARG CARTRIDGE` は既定が `sample-exam` なので、build-arg を渡さなくても
+サンプル試験のイメージになる。リポジトリのルートから実行する。
+
+```bash
+SECRET_KEY=$(python -c "import secrets;print(secrets.token_hex(32))")
+gcloud run deploy sample-exam --source . --region asia-northeast1 --allow-unauthenticated --set-env-vars "TZ=Asia/Tokyo,DEMO_MODE=1,COOKIE_SECURE=1,DB_PATH=/srv/data/records.db,SECRET_KEY=$SECRET_KEY"
+```
 
 ```powershell
 # PowerShell
-$env:SECRET_KEY = python -c "import secrets;print(secrets.token_hex(32))"
-cd deploy/cloudrun
-gcloud run compose up compose.yaml --allow-unauthenticated --region asia-northeast1
+$key = python -c "import secrets;print(secrets.token_hex(32))"
+gcloud run deploy sample-exam --source . `
+  --region asia-northeast1 --allow-unauthenticated `
+  --set-env-vars "TZ=Asia/Tokyo,DEMO_MODE=1,COOKIE_SECURE=1,DB_PATH=/srv/data/records.db,SECRET_KEY=$key"
 ```
+
+`PORT` は Cloud Run が予約変数として渡すので指定しない（`Dockerfile` の `CMD` が
+`${PORT:-8000}` で追従する）。
+
+### 2 回目以降（更新デプロイ）
+
+**`--set-env-vars` は付けない。** 付けると渡した値で全置換になり、`SECRET_KEY` が
+変わって既存セッションが全部切れる。省略すればサービスに設定済みの環境変数がそのまま残る。
 
 ```bash
-# bash
-export SECRET_KEY=$(python -c "import secrets;print(secrets.token_hex(32))")
-cd deploy/cloudrun && gcloud run compose up compose.yaml --allow-unauthenticated
+gcloud run deploy sample-exam --source . --region asia-northeast1
 ```
 
-`SECRET_KEY` が未設定ならデプロイは中止される（`${SECRET_KEY:?…}`）。
+フロントを変更した場合は、先に `core/app/sw.js` の `CACHE` 版数を上げてからデプロイすること
+（→ [運用](Operations)）。
+
+### `gcloud run compose up` について
+
+`deploy/cloudrun/compose.yaml` は Docker Compose 形式の同等の構成で、本来は次で上げられる。
+
+```bash
+export SECRET_KEY=$(python -c "import secrets;print(secrets.token_hex(32))")
+cd deploy/cloudrun && gcloud run compose up compose.yaml --allow-unauthenticated --region asia-northeast1
+```
+
+> ⚠ **こちらは環境によっては使えない。**
+> `run-compose` という gcloud コンポーネントが要るが、これはコンポーネントカタログに
+> 載っていない環境がある（例: Windows / Cloud SDK 584.0.0 では
+> `gcloud components install run-compose` が no-op で終わり、
+> `ERROR: run-compose binary not installed` になる）。
+> 動かない場合は上の `gcloud run deploy --source` を使う。結果は同じ。
+
+`SECRET_KEY` が未設定なら compose 側でデプロイが中止される（`${SECRET_KEY:?…}`）。
 毎回別の鍵にすると、デプロイのたびに既存セッションが無効になる。
 維持したいなら同じ値を使い回すか、Secret Manager に置く。
 
