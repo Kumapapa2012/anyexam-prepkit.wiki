@@ -136,22 +136,11 @@ Service Worker は `activate` で `CACHE` 以外のキャッシュをすべて�
 
 ## 使い方ガイドのリンク
 
-ログイン画面とホームに出る「📖 使い方ガイド」のリンク先は
-`core/app/js/config.js` で変える。
+ユーザーガイドはカートリッジの `user_guide/` に置き、`cartridge.json` で有効にする。
+ビルド後はアプリと同じサーバーの `/user_guide/` で配信され、ログイン画面とホームのリンクから
+別タブで開く。共通設定の外部 URL は既定では空である。
 
-```js
-window.APP_CONFIG = {
-  userGuide: {
-    url: 'https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html',
-    label: '📖 使い方ガイド',
-  },
-  // ...
-};
-```
-
-- `url` を `''` にするとリンク自体を出さない
-- 自前のガイドを用意したなら、その URL に差し替える
-- 編集後は `sw.js` の `CACHE` 版数を上げる
+配置、設定、サブパス配信、確認方法は [ユーザーガイドの組み込み](User-Guide) を参照。
 
 ## 応援メッセージの編集
 

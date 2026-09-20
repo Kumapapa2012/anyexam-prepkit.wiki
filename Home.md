@@ -17,9 +17,9 @@
 > 成績は残らない（→ [運用](Operations)）。
 
 > 🎓 **この Wiki は、カートリッジを作る人・アプリを運用する人向けです。**
-> アプリを使って勉強する人への案内は
-> **[ユーザーガイド](https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html)** にあります。
-> 学習者に URL を渡すときは、この Wiki ではなくそちらを案内してください。
+> 学習者向けユーザーガイドは各カートリッジに同梱し、アプリのログイン画面・ホームから
+> 同一 URL 配下の `/user_guide/` を別タブで開きます。
+> 組み込み方は [ユーザーガイドの組み込み](User-Guide) を参照してください。
 
 ---
 
@@ -31,12 +31,13 @@
 | とりあえず動かしてみたい | [Getting Started](Getting-Started) |
 | 自分の試験のカートリッジを作りたい | [カートリッジ作成チュートリアル](Cartridge-Tutorial) → [問題ファイルの形式](Question-Format) |
 | `cartridge.json` の項目を調べたい | [cartridge.json リファレンス](Cartridge-Reference) |
+| コアを変更せず試験独自の動作を追加したい | [Cartridge Extensions](Cartridge-Extensions) |
 | ビルドで問題が正しく分類されない | [ビルドパイプライン](Build-Pipeline) |
 | 公開・デプロイしたい | [デプロイ](Deployment) |
 | ユーザー管理・バックアップをしたい | [運用](Operations) |
 | コアの実装を読みたい・手を入れたい | [アーキテクチャ](Architecture) → [フロントエンド内部](Frontend-Internals) → [サーバー API](Server-API) |
 | エラーで詰まった | [FAQ・トラブルシューティング](FAQ) |
-| 学習者にアプリの使い方を案内したい | [ユーザーガイド](https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html)（別サイト） |
+| 学習者向けガイドをカートリッジに組み込みたい | [ユーザーガイドの組み込み](User-Guide) |
 
 ## ページ一覧
 
@@ -47,6 +48,8 @@
 ### カートリッジを作る
 - **[カートリッジ作成チュートリアル](Cartridge-Tutorial)** — ゼロから1つ作る通し手順
 - **[cartridge.json リファレンス](Cartridge-Reference)** — 設定キーの全仕様
+- **[Cartridge Extensions](Cartridge-Extensions)** — 設定・Hook・追加CSS、既存カートリッジとの互換性
+- **[ユーザーガイドの組み込み](User-Guide)** — カートリッジ内のガイドをアプリと同じURLで配信
 - **[問題ファイルの形式](Question-Format)** — 問題・選択肢・メディアのスキーマ
 - **[ビルドパイプライン](Build-Pipeline)** — `build_cartridge.py` の挙動と分類ロジック
 

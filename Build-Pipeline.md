@@ -9,6 +9,20 @@ python core/tools/build_cartridge.py cartridges/<id>
 
 引数はカートリッジのディレクトリ（`cartridge.json` を含むもの）。
 
+## Extensionを含むビルド
+
+`extensions` の宣言があれば、指定した単一JSモジュールとCSSを `dist/extensions/` へコピーし、
+先読み対象に追加する。`apiVersion` は `1`。外部URLや親ディレクトリ参照は使わず、
+リソースをカートリッジ内の `extensions/` 配下に置く。JSの依存ファイルの自動収集・バンドルは行わない。
+
+`build.extensionData` は `{名前: JSONファイルの相対パス}` を受け取り、読み込んだJSONを
+配信用 `cartridge.json` の `extensionData[名前]` に格納する。内部形式はカートリッジが定義し、
+問題IDの有効性・件数・重複は問題選択Hookの実行時に検証する。
+元データのパスや `build` 自体は配信設定から除外するが、JSONの内容はブラウザーへ配信される。
+
+設定・Hook・CSSを変更したら再ビルドが必要。実装例とロード順は
+[Cartridge Extensions](Cartridge-Extensions) を参照。
+
 ## 処理の流れ
 
 ```

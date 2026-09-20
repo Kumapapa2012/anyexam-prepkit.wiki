@@ -2,8 +2,7 @@
 
 🚀 [デモを触る](https://sample-exam-fi6t4ooshq-an.a.run.app/)
 
-🎓 [ユーザーガイド](https://kumapapa2012.github.io/anyexam-prepkit/user_guide/index.html)
-（学習者向け・別サイト）
+🎓 [ユーザーガイドの組み込み](User-Guide)
 
 **はじめに**
 - [Getting Started](Getting-Started)
@@ -12,6 +11,8 @@
 **カートリッジを作る**
 - [作成チュートリアル](Cartridge-Tutorial)
 - [cartridge.json](Cartridge-Reference)
+- [Cartridge Extensions](Cartridge-Extensions)
+- [ユーザーガイドの組み込み](User-Guide)
 - [問題ファイルの形式](Question-Format)
 - [ビルドパイプライン](Build-Pipeline)
 

@@ -3,6 +3,11 @@
 カートリッジの唯一の設定ファイル。手で編集する。
 `cartridges/<id>/cartridge.json` に置き、`build_cartridge.py` が読む。
 
+追加仕様の `extensions`、`build.extensionData`、`reference`、
+`session.recordTiming` / `examAudioPlays` / `notice`、および `exam` の表示設定は
+[Cartridge Extensions](Cartridge-Extensions) にまとめている。設定例・省略時の動作もそちらを参照。
+以下のサンプルは拡張を使わず、そのまま動作する。
+
 > **書式について**：JSON なのでコメントは書けない。ただし
 > **`_` で始まるキーはビルド時に除去される**（`build_cartridge.py` の `strip_meta()`）ので、
 > `"_memo": "…"` のようにメモを残せる。これは補助データファイル（ラベル・訳文など）でも同じ。
